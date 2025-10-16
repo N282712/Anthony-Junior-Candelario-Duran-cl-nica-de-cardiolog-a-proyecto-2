@@ -1,0 +1,321 @@
+/* ------------------------------------------------------------------------- */
+/* 1. Variables CSS y Estilos Generales */
+/* ------------------------------------------------------------------------- */
+
+:root {
+    /* Paleta de Colores */
+    --primary-color: #2C3E50; /* Primario: Azul Oscuro */
+    --secondary-color: #18BC9C; /* Secundario: Verde Turquesa */
+    --accent-color: #F39C12; /* Acento: Naranja */
+    --light-bg: #f8f9fa; /* Fondo claro de Bootstrap */
+    --text-dark: #212529;
+    --text-light: #ffffff;
+    
+    /* Tipografía */
+    --font-family-base: Arial, sans-serif;
+    
+    /* Sombras */
+    --shadow-md: 0 .125rem .25rem rgba(0,0,0,.075);
+    --shadow-lg: 0 0.5rem 1rem rgba(0,0,0,.15);
+}
+
+body {
+    font-family: var(--font-family-base);
+    color: var(--text-dark);
+    scroll-behavior: smooth; /* Funcionalidad: Scroll suave */
+}
+
+h1, h2, h3, h4, h5, h6 {
+    color: var(--primary-color);
+}
+
+.text-primary-color {
+    color: var(--primary-color) !important;
+}
+
+.text-secondary-color {
+    color: var(--secondary-color) !important;
+}
+
+.hover-accent-color:hover {
+    color: var(--accent-color) !important;
+}
+
+/* Estilo para los botones de Bootstrap */
+.btn-primary {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+    transition: background-color 0.3s, border-color 0.3s, transform 0.3s;
+}
+
+.btn-primary:hover {
+    background-color: #34495e; /* Un poco más oscuro */
+    border-color: #34495e;
+    transform: translateY(-2px); /* Efecto hover */
+}
+
+.btn-xl {
+    padding: 1rem 2rem;
+    font-size: 1.25rem;
+}
+
+/* Botón de WhatsApp */
+.whatsapp-btn {
+    background-color: #25D366;
+    border-color: #25D366;
+    transition: all 0.3s;
+}
+
+.whatsapp-btn:hover {
+    background-color: #128C7E;
+    border-color: #128C7E;
+    transform: scale(1.05);
+}
+
+/* ------------------------------------------------------------------------- */
+/* 2. Navegación y Header */
+/* ------------------------------------------------------------------------- */
+
+.navbar {
+    background-color: var(--primary-color);
+    box-shadow: var(--shadow-md);
+}
+
+.navbar-nav .nav-link {
+    color: var(--text-light) !important;
+    text-transform: uppercase;
+    font-weight: 600;
+    transition: color 0.3s;
+}
+
+.navbar-nav .nav-link:hover,
+.navbar-nav .nav-link.active {
+    color: var(--secondary-color) !important;
+}
+
+/* ------------------------------------------------------------------------- */
+/* 3. Sección Inicio (Banner) */
+/* ------------------------------------------------------------------------- */
+
+.hero-banner {
+    /* Imagen destacada en banner 100% del ancho */
+    background: linear-gradient(rgba(44, 62, 80, 0.7), rgba(44, 62, 80, 0.7)), url('https://www.elhospital.com/uploads/news-pictures/pphoto-1033.jpg') no-repeat center center;
+    background-size: cover;
+    height: 100vh; /* Altura de la ventana */
+    min-height: 550px;
+    padding-top: 56px; /* Para que el contenido no quede debajo del fixed-top navbar */
+}
+
+/* ------------------------------------------------------------------------- */
+/* 4. Sección Servicios (Cards) */
+/* ------------------------------------------------------------------------- */
+
+.service-card {
+    overflow: hidden;
+    position: relative;
+    border: none;
+    transition: transform 0.4s, box-shadow 0.4s;
+    background-color: var(--text-light);
+    color: var(--text-dark);
+}
+
+.service-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    /* URL de la imagen en data-bg-url se manejará con JS */
+    background-size: cover;
+    background-position: center;
+    filter: brightness(0.4) grayscale(100%);
+    opacity: 0;
+    transition: opacity 0.4s;
+    z-index: 1;
+}
+
+.service-card:hover::before {
+    opacity: 1; /* Mostrar imagen oscura al hover */
+}
+
+.service-card:hover {
+    transform: translateY(-5px); /* Efecto hover */
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2) !important;
+}
+
+.service-card .card-body {
+    position: relative;
+    z-index: 2;
+    transition: color 0.4s;
+}
+
+.service-card:hover .card-body {
+    color: var(--text-light) !important;
+}
+
+.service-card:hover .card-title,
+.service-card:hover .card-text,
+.service-card:hover i {
+    color: var(--text-light) !important; /* Asegura el color blanco en hover */
+}
+
+/* ------------------------------------------------------------------------- */
+/* 5. Sección Equipo (Fotos Circulares) */
+/* ------------------------------------------------------------------------- */
+
+.team-member {
+    border-radius: 0.5rem;
+    background-color: var(--text-light);
+    transition: transform 0.3s, box-shadow 0.3s;
+    box-shadow: var(--shadow-md);
+}
+
+.team-member:hover {
+    transform: scale(1.03);
+    box-shadow: var(--shadow-lg) !important;
+}
+
+.team-photo {
+    width: 150px;
+    height: 150px;
+    object-fit: cover; /* Imagen responsive con object-fit: cover */
+    border: 5px solid var(--secondary-color);
+}
+
+/* ------------------------------------------------------------------------- */
+/* 6. Sección Clientes (Testimonios y Carrusel) */
+/* ------------------------------------------------------------------------- */
+
+.testimonial-card {
+    border-radius: 1rem;
+    background-color: var(--text-light);
+    box-shadow: var(--shadow-md);
+    transition: transform 0.3s;
+}
+
+.testimonial-card:hover {
+    transform: translateY(-5px);
+}
+
+.testimonial-card img {
+    width: 80px;
+    height: 80px;
+    object-fit: cover;
+    border: 3px solid var(--primary-color);
+}
+
+/* Animación de Latido del Corazón */
+.heartbeat-anim {
+    animation: heartbeat 1.5s infinite alternate;
+}
+
+@keyframes heartbeat {
+    0% {
+        transform: scale(1);
+        box-shadow: 0 0 0 0 rgba(24, 188, 156, 0.7); /* Sombra suave de color secundario */
+    }
+    100% {
+        transform: scale(1.05);
+        box-shadow: 0 0 10px 5px rgba(24, 188, 156, 0);
+    }
+}
+
+/* Bordes Animados tipo Arcoíris (Rainbow Border) */
+@keyframes rainbow-border-anim {
+    0% { border-color: red; }
+    16% { border-color: orange; }
+    33% { border-color: yellow; }
+    50% { border-color: green; }
+    66% { border-color: blue; }
+    83% { border-color: indigo; }
+    100% { border-color: violet; }
+}
+
+.rainbow-border {
+    border: 4px solid transparent;
+    animation: rainbow-border-anim 10s infinite alternate;
+    padding: 20px; /* Para que el borde tenga espacio */
+}
+
+/* Estilo para los botones de control del carrusel */
+.carousel-control-prev,
+.carousel-control-next {
+    width: auto;
+    opacity: 1;
+    transition: opacity 0.3s;
+}
+
+.carousel-control-prev-icon,
+.carousel-control-next-icon {
+    background-color: var(--accent-color);
+    border-radius: 50%;
+    padding: 1.5rem;
+    box-shadow: var(--shadow-md);
+}
+
+.carousel-control-prev:hover,
+.carousel-control-next:hover {
+    opacity: 0.8;
+}
+
+/* Media Query para asegurar 1 card en móviles */
+@media (max-width: 767.98px) {
+    .carousel-item .row-cols-md-4 > * {
+        flex: 0 0 100%;
+        max-width: 100%;
+    }
+    /* Posicionar botones al costado en móviles */
+    .carousel-control-prev { left: 0; }
+    .carousel-control-next { right: 0; }
+}
+
+/* ------------------------------------------------------------------------- */
+/* 7. Sección Contacto (Tarjeta y Formulario) */
+/* ------------------------------------------------------------------------- */
+
+.contact-card {
+    transition: transform 0.4s, box-shadow 0.4s;
+    border-radius: 1rem;
+    background-color: var(--primary-color);
+    color: var(--text-light);
+    box-shadow: var(--shadow-lg);
+}
+
+/* Animación al hacer hover en tarjeta de contacto */
+.contact-card:hover {
+    transform: scale(1.02) rotate(1deg);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3) !important;
+}
+
+.contact-card .text-primary-color {
+    color: var(--secondary-color) !important; /* Iconos en secundario */
+}
+
+.contact-card .display-4 a {
+    color: var(--text-light) !important;
+    transition: color 0.3s;
+}
+
+.contact-card .display-4 a:hover {
+    color: var(--accent-color) !important;
+}
+
+/* Estilo para el formulario */
+#contactForm {
+    box-shadow: var(--shadow-md);
+    padding: 1rem;
+    border-radius: 0.5rem;
+}
+
+/* ------------------------------------------------------------------------- */
+/* 8. Footer */
+/* ------------------------------------------------------------------------- */
+
+footer {
+    background-color: var(--primary-color) !important;
+}
+
+.social-icons a {
+    transition: color 0.3s;
+}
